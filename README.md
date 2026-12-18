@@ -1,10 +1,14 @@
-<p align="center"><img src="docs/miniplayer.png" alt="Miniplayer for Jellyfin Web" width="640"></p>
-
 # Jellyfin Miniplayer
 
 I wanted to look for the next episode without stopping the one I was watching.
 
+![Afterlight playing in the bottom right corner of the Jellyfin movie library with the playback controls visible](docs/screenshots/browsing.png)
+
 Click the **down arrow** in the top left of the player. The video keeps playing in the same tab while you browse. Drag it to any corner, jump 10 seconds either way or double-click the video to bring it back. **×** stops playback. The browser's Back button still works as usual.
+
+| Minimize from the player | Drag to another corner |
+| --- | --- |
+| [![The highlighted down arrow in the top left of the player](docs/screenshots/minimize.png)](docs/screenshots/minimize.png) | [![Miniplayer docked in the top left with the controls hidden](docs/screenshots/docked.png)](docs/screenshots/docked.png) |
 
 ## Install
 
