@@ -13,8 +13,8 @@ cleanup() {
     rm -rf "$tmp"
 }
 trap cleanup EXIT
-mkdir -p "$tmp/plugins/Miniplayer_0.1.0.0"
-cp src/bin/Release/net10.0/Jellyfin.Plugin.Miniplayer.dll "$tmp/plugins/Miniplayer_0.1.0.0/"
+mkdir -p "$tmp/plugins/Miniplayer_0.2.0.0"
+cp src/bin/Release/net10.0/Jellyfin.Plugin.Miniplayer.dll "$tmp/plugins/Miniplayer_0.2.0.0/"
 curl -fsSL https://github.com/IAmParadox27/jellyfin-plugin-file-transformation/releases/download/3.0.3.0/Release-12.4.0.zip -o "$tmp/ft.zip"
 echo "c608b2ccf802a2cd5fa48632565488a3f0d3ac52cbb51a9ea0c1b8849f8819e9  $tmp/ft.zip" | sha256sum -c -
 unzip -q "$tmp/ft.zip" -d "$tmp/plugins/FileTransformation_3.0.3.0"
@@ -30,7 +30,7 @@ for attempt in {1..60}; do
     sleep 1
 done
 docker logs "$container" > "$tmp/log" 2>&1
-grep -F 'Loaded plugin: Miniplayer 0.1.0.0' "$tmp/log"
+grep -F 'Loaded plugin: Miniplayer 0.2.0.0' "$tmp/log"
 grep -F 'jfMiniplayer.attach(' "$tmp/player.js" >/dev/null
 grep -F 'jfMiniplayer.leave(' "$tmp/player.js" >/dev/null
 grep -F 'jfMiniplayer.restore(' "$tmp/player.js" >/dev/null

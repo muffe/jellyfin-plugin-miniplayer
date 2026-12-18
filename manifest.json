@@ -9,6 +9,17 @@
     "imageUrl": "https://raw.githubusercontent.com/muffe/jellyfin-plugin-miniplayer/main/docs/miniplayer.png",
     "versions": [
       {
+        "version": "0.2.0.0",
+        "changelog": "Reload the full player tab to resume the same episode or movie. Resume on reload is on by default. You can turn it off in the player settings.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/muffe/jellyfin-plugin-miniplayer/releases/download/v0.2.0/miniplayer-0.2.0.zip",
+        "checksum": "34C9275084177FF4787D0BAF9C171D4A",
+        "timestamp": "2026-12-18T19:26:40Z",
+        "dependencies": [
+          "5e87cc92-571a-4d8d-8d98-d2d4147f9f90"
+        ]
+      },
+      {
         "version": "0.1.0.0",
         "changelog": "First release for Jellyfin Web 12.4.0. Requires File Transformation 3.0.3.0.",
         "targetAbi": "12.4.0.0",
