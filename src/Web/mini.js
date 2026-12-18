@@ -36,8 +36,96 @@ const jfMiniplayer = (() => {
         return button;
     }
 
-    function attach(page, manager, router) {
+    const snapshotKey = 'jfm.resume';
+    function preferenceKey() {
+        const api = window.ApiClient;
+        const user = api?.getCurrentUserId();
+        return user && snapshotKey + '.' + api.serverId() + '.' + user;
+    }
+
+    function option(player) {
+        try {
+            const key = preferenceKey();
+            if (!key || !player?.isLocalPlayer) return;
+            const enabled = localStorage.getItem(key) !== 'off';
+            return {
+                id: 'jfmResume', name: 'Resume on reload', asideText: enabled ? 'On' : 'Off',
+                toggle() {
+                    try {
+                        if (enabled) localStorage.setItem(key, 'off');
+                        else localStorage.removeItem(key);
+                    } catch (error) {
+                        console.warn('Could not save resume preference', error);
+                    }
+                },
+            };
+        } catch {
+            // Storage can be unavailable in private browsing.
+        }
+    }
+
+    // Jellyfin stops playback during beforeunload. Keep its final report in
+    // memory until the document actually goes away, including on a reload.
+    function watchReload(page, manager, events) {
+        const key = preferenceKey();
+        if (!key) return;
+        let snapshot;
+        function stopped(_, {player, state}) {
+            snapshot = null;
+            const {NowPlayingItem: item, PlayState: play} = state;
+            if (!player.isLocalPlayer || !['Episode', 'Movie', 'Video'].includes(item?.Type)
+                || item.ServerId !== window.ApiClient?.serverId()) return;
+            if (play.PositionTicks >= 0 && play.PositionTicks < item.RunTimeTicks) {
+                snapshot = {key, id: item.Id, ticks: play.PositionTicks, paused: play.IsPaused};
+            }
+        }
+        function save() {
+            try {
+                if (snapshot && key === preferenceKey() && localStorage.getItem(key) !== 'off') {
+                    sessionStorage.setItem(snapshotKey, JSON.stringify(snapshot));
+                }
+            } catch {
+                // Storage can be unavailable in private browsing.
+            }
+        }
+        const started = () => { snapshot = null; };
+        events.on(manager, 'playbackstart', started);
+        events.on(manager, 'playbackstop', stopped);
+        window.addEventListener('pagehide', save);
+        page.addEventListener('viewbeforehide', () => {
+            events.off(manager, 'playbackstart', started);
+            events.off(manager, 'playbackstop', stopped);
+            window.removeEventListener('pagehide', save);
+        }, {once: true});
+    }
+
+    function restore(manager) {
+        try {
+            const raw = sessionStorage.getItem(snapshotKey);
+            if (!raw) return;
+            sessionStorage.removeItem(snapshotKey);
+            const {key, id, ticks, paused} = JSON.parse(raw);
+            if (performance.getEntriesByType('navigation')[0]?.type !== 'reload'
+                || key !== preferenceKey() || localStorage.getItem(key) === 'off'
+                || !/^[a-f0-9]{32}$/i.test(id) || !Number.isSafeInteger(ticks) || ticks < 0
+                || manager.getCurrentPlayer()) return;
+            return manager.play({
+                ids: [id], serverId: window.ApiClient.serverId(), startPositionTicks: ticks, enableRemotePlayers: false,
+            }).then(() => {
+                const player = manager.getCurrentPlayer();
+                if (paused && player) manager.pause(player);
+                // When autoplay is blocked, Jellyfin never receives "playing"
+                // and leaves the video above the controls.
+                document.querySelector('.videoPlayerContainer-onTop')?.classList.remove('videoPlayerContainer-onTop');
+            });
+        } catch {
+            // Continue with the normal video view when there is no usable snapshot.
+        }
+    }
+
+    function attach(page, manager, router, events) {
         closeOverlay?.();
+        if (manager.getCurrentPlayer()?.isLocalPlayer) watchReload(page, manager, events);
         const header = document.querySelector('.videoOsd-appBar');
         const back = header?.querySelector(':scope > button:first-child');
         if (!back?.querySelector('[data-testid="ArrowBackIcon"]') || header.querySelector('.jfm-shrink') || !manager.getCurrentPlayer()?.isLocalPlayer) return;
@@ -213,5 +301,5 @@ const jfMiniplayer = (() => {
         document.body.classList.remove('hide-scroll');
         reveal();
     }
-    return {attach, leave};
+    return {attach, leave, option, restore};
 })();

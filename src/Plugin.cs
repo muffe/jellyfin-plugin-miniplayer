@@ -54,7 +54,7 @@ internal sealed class Registration(ILogger<Registration> logger) : IHostedServic
             var payload = new JObject
             {
                 ["id"] = Plugin.PluginId,
-                ["fileNamePattern"] = "^" + Regex.Escape(PlayerPatch.Filename) + "$",
+                ["fileNamePattern"] = $"^(?:{Regex.Escape(PlayerPatch.Filename)}|{Regex.Escape(PlayerPatch.SettingsFilename)})$",
                 ["callbackAssembly"] = callback.Assembly.FullName,
                 ["callbackClass"] = callback.FullName,
                 ["callbackMethod"] = nameof(PlayerPatch.Transform)

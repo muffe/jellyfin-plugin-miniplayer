@@ -2,8 +2,10 @@
 # Run against stock Jellyfin 12.4.0, with no network or access to a media library.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+node --test tests/resume.test.mjs
 image=jellyfin/jellyfin@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771
 player=playback-video.cef7bb9285428e16489d.chunk.js
+settings=38122.b252522a6faea2b99318.chunk.js
 tmp=$(mktemp -d)
 container=
 cleanup() {
@@ -31,7 +33,12 @@ docker logs "$container" > "$tmp/log" 2>&1
 grep -F 'Loaded plugin: Miniplayer 0.1.0.0' "$tmp/log"
 grep -F 'jfMiniplayer.attach(' "$tmp/player.js" >/dev/null
 grep -F 'jfMiniplayer.leave(' "$tmp/player.js" >/dev/null
+grep -F 'jfMiniplayer.restore(' "$tmp/player.js" >/dev/null
+grep -F 'jfMiniplayer.option(' "$tmp/player.js" >/dev/null
 node --check "$tmp/player.js"
+fetch "$settings" >"$tmp/settings.js"
+grep -F 'case"jfmResume"' "$tmp/settings.js" >/dev/null
+node --check "$tmp/settings.js"
 fetch main.jellyfin.bundle.js | cmp - <(docker exec "$container" cat /jellyfin/jellyfin-web/main.jellyfin.bundle.js)
 
 # Simulate a different web build under the same filename in this disposable container.

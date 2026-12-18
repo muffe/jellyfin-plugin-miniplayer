@@ -10,6 +10,12 @@ Click the **down arrow** in the top left of the player. The video keeps playing 
 | --- | --- |
 | [![The highlighted down arrow in the top left of the player](docs/screenshots/minimize.png)](docs/screenshots/minimize.png) | [![Miniplayer docked in the top left with the controls hidden](docs/screenshots/docked.png)](docs/screenshots/docked.png) |
 
+## Resume on reload
+
+Reload the full player tab to reopen the same episode or movie at the last position. Paused videos stay paused. If your browser blocks autoplay, press Play to continue. To turn this off for your account in this browser, open the player’s gear menu and click **Resume on reload**.
+
+The plugin saves the final playback position once in the tab’s session storage when the page closes. It leaves the URL and browser history alone. Closing the player or minimizing it ends this behavior until you open the full player again.
+
 ## Install
 
 Tested with **Jellyfin Server and Web 12.4.0** and **File Transformation 3.0.3.0**. This is an early release for the web client served by Jellyfin. Standalone web clients and native players are outside its scope.
@@ -33,7 +39,7 @@ For a manual install, extract the [release ZIP](https://github.com/muffe/jellyfi
 
 ## How it works
 
-The plugin uses File Transformation to modify one JavaScript response. It keeps Jellyfin's existing video element and playback session. It doesn't write to the web client directory or need a reverse proxy.
+The plugin uses File Transformation to modify the player and its settings menu. It keeps Jellyfin's existing video element and playback session. It doesn't write to the web client directory or need a reverse proxy.
 
 The player hooks depend on the exact Jellyfin Web build. Both the filename and SHA-256 must match. If the arrow disappears after an update, check the installed Web version and the server log for `Registered Miniplayer`. Unknown builds keep the stock player.
 
@@ -48,6 +54,6 @@ dotnet build src -c Release
 tests/smoke.sh
 ```
 
-The test starts an isolated Jellyfin server, checks both player hooks and verifies the fallback with a modified file. When adding a web build, also test minimizing from fullscreen, navigation, seeking, returning to the player and stopping playback.
+The test checks reload behavior, starts an isolated Jellyfin server, checks the player and menu hooks and verifies the fallback with a modified file. When adding a web build, also test minimizing from fullscreen, navigation, seeking, returning to the player and stopping playback.
 
 [GPL-3.0](LICENSE) · Independent community plugin for [Jellyfin Web](https://github.com/jellyfin/jellyfin-web).
