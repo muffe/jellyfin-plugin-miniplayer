@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="name">
+  <title id="name">Miniplayer for Jellyfin Web</title>
+  <defs>
+    <linearGradient id="sky" x2="0.15" y2="1">
+      <stop stop-color="#081427"/><stop offset=".58" stop-color="#133752"/><stop offset="1" stop-color="#338590"/>
+    </linearGradient>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#462e69"/><stop offset=".52" stop-color="#ef706c"/><stop offset=".88" stop-color="#ffcd84"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#060e21" stop-opacity="0"/><stop offset="1" stop-color="#060e21" stop-opacity=".85"/>
+    </linearGradient>
+    <clipPath id="window"><rect width="392" height="220" rx="18"/></clipPath>
+    <g id="star" fill="#c6fffa"><path d="M0 -7 1.4 -1.4 7 0 1.4 1.4 0 7 -1.4 1.4 -7 0 -1.4 -1.4Z"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1000V560H0Z"/>
+  <g fill="#ccfeff">
+    <circle cx="80" cy="68" r="2"/><circle cx="160" cy="110" r="1"/><circle cx="363" cy="63" r="1.8"/>
+    <circle cx="683" cy="150" r="2"/><circle cx="732" cy="84" r="1.6"/><circle cx="944" cy="71" r="2"/>
+    <circle cx="320" cy="297" r="1.5"/><circle cx="420" cy="100" r="1"/><circle cx="584" cy="161" r="1"/>
+    <circle cx="891" cy="248" r="2"/><circle cx="620" cy="66" r="2"/><circle cx="240" cy="250" r="1.2"/>
+  </g>
+  <use href="#star" x="250" y="46"/><use href="#star" x="651" y="102"/><use href="#star" x="941" y="182"/>
+  <circle cx="809" cy="153" r="80" fill="#c2fbf3" opacity=".06"/>
+  <circle cx="809" cy="153" r="60" fill="#c2fbf3" opacity=".12"/>
+  <circle cx="809" cy="153" r="45" fill="#dcfff2"/>
+  <path d="M0 352 131 293 215 344 331 318 384 356 524 270 638 316 746 255 781 265 912 205 1000 265V560H0Z" fill="#1e5266"/>
+  <path d="M0 335 85 364 169 339 293 399 422 372 528 320 681 354 838 275 903 298 1000 260V560H0Z" fill="#123548"/>
+  <path d="M0 389 116 425 223 442 373 401 498 418 646 373 789 394 1000 308V560H0Z" fill="#0b2436"/>
+  <path d="M0 441Q382 550 626 437T1000 401V560H0Z" fill="#071729"/>
+  <g font-family="Liberation Sans,Arial,sans-serif">
+    <text x="64" y="190" font-size="90" font-weight="700" letter-spacing="-4" fill="#fff">Miniplayer</text>
+    <text x="70" y="237" font-size="32" fill="#94efef">for Jellyfin Web</text>
+  </g>
+  <g transform="translate(539 278)">
+    <rect x="-7" y="3" width="406" height="232" rx="24" fill="#031021" opacity=".55"/>
+    <g clip-path="url(#window)">
+      <rect width="392" height="220" fill="url(#sunset)"/>
+      <circle cx="268" cy="109" r="46" fill="#ffefae"/>
+      <path d="M0 89 79 120 154 95 243 144 336 87 392 111V220H0Z" fill="#9d455e"/>
+      <path d="M0 82 62 100 170 152 240 147 288 127 392 76V220H0Z" fill="#4a3158"/>
+      <path d="M0 113 55 145 146 160 213 180 312 143 392 133V220H0Z" fill="#211e3c"/>
+      <rect y="141" width="392" height="79" fill="url(#shade)"/>
+      <path d="M0 217H392" stroke="#688196" stroke-width="6"/><path d="M0 217H149" stroke="#4fe3ff" stroke-width="6"/>
+      <circle cx="196" cy="110" r="32" fill="#fff"/>
+      <path d="M187 96 210 110 187 124Z" fill="#172337" stroke="#172337" stroke-width="3" stroke-linejoin="round"/>
+      <path d="m356 20 14 14m0-14-14 14m-40-8v-6h6m10 0h6v6m0 4v6h-6m-10 0h-6v-6" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <rect width="392" height="220" rx="18" stroke="#cef5ff" stroke-opacity=".5" stroke-width="2" fill="none"/>
+  </g>
+</svg>
